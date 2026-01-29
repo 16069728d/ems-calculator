@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elderly Mobility Scale (EMS) Calculator</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 1rem;
+        }
+
+        .question-block {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 4px;
+        }
+
+        .options label:hover {
+            background-color: #e0e7ff;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #eff6ff;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .interpretation {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #4b5563;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Elderly Mobility Scale (EMS)</h1>
+    <p>Select the appropriate option for each category based on the patient's performance.</p>
+    
+    <form id="emsForm">
+        
+        <!-- 1. Lying to Sitting -->
+        <div class="question-block">
+            <span class="question-title">1. Lying to Sitting</span>
+            <div class="options">
+                <label><input type="radio" name="q1" value="2" required> Independent</label>
+                <label><input type="radio" name="q1" value="1"> Needs help of 1 person</label>
+                <label><input type="radio" name="q1" value="0"> Needs help of 2+ people</label>
+            </div>
+        </div>
+
+        <!-- 2. Sitting to Lying -->
+        <div class="question-block">
+            <span class="question-title">2. Sitting to Lying</span>
+            <div class="options">
+                <label><input type="radio" name="q2" value="2" required> Independent</label>
+                <label><input type="radio" name="q2" value="1"> Needs help of 1 person</label>
+                <label><input type="radio" name="q2" value="0"> Needs help of 2+ people</label>
+            </div>
+        </div>
+
+        <!-- 3. Sitting to Standing -->
+        <div class="question-block">
+            <span class="question-title">3. Sitting to Standing</span>
+            <div class="options">
+                <label><input type="radio" name="q3" value="3" required> Independent in under 3 seconds</label>
+                <label><input type="radio" name="q3" value="2"> Independent in over 3 seconds</label>
+                <label><input type="radio" name="q3" value="1"> Needs help of 1 person</label>
+                <label><input type="radio" name="q3" value="0"> Needs help of 2+ people</label>
+            </div>
+        </div>
+
+        <!-- 4. Standing -->
+        <div class="question-block">
+            <span class="question-title">4. Standing</span>
+            <div class="options">
+                <label><input type="radio" name="q4" value="3" required> Stands without support & able to reach</label>
+                <label><input type="radio" name="q4" value="2"> Stands without support but needs support to reach</label>
+                <label><input type="radio" name="q4" value="1"> Stands but needs support</label>
+                <label><input type="radio" name="q4" value="0"> Stands only with physical support of another person</label>
+            </div>
+        </div>
+
+        <!-- 5. Gait -->
+        <div class="question-block">
+            <span class="question-title">5. Gait</span>
+            <div class="options">
+                <label><input type="radio" name="q5" value="3" required> Independent (with or without walking stick)</label>
+                <label><input type="radio" name="q5" value="2"> Independent with a frame</label>
+                <label><input type="radio" name="q5" value="1"> Mobile with walking aid but erratic/unsafe</label>
+                <label><input type="radio" name="q5" value="0"> Needs physical help to walk / constant supervision</label>
+            </div>
+        </div>
+
+        <!-- 6. Timed Walk (6 metres) -->
+        <div class="question-block">
+            <span class="question-title">6. Timed Walk (6 metres)</span>
+            <div class="options">
+                <label><input type="radio" name="q6" value="3" required> Under 15 seconds</label>
+                <label><input type="radio" name="q6" value="2"> 16 - 30 seconds</label>
+                <label><input type="radio" name="q6" value="1"> Over 30 seconds</label>
+                <label><input type="radio" name="q6" value="0"> Unable to cover 6m</label>
+            </div>
+        </div>
+
+        <!-- 7. Functional Reach -->
+        <div class="question-block">
+            <span class="question-title">7. Functional Reach</span>
+            <div class="options">
+                <label><input type="radio" name="q7" value="4" required> Over 20 cm</label>
+                <label><input type="radio" name="q7" value="2"> 10 - 20 cm</label>
+                <label><input type="radio" name="q7" value="0"> Under 10 cm</label>
+            </div>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Calculate Score</button>
+    </form>
+
+    <div id="result" class="result-section hidden">
+        <div>Total Score (Max 20)</div>
+        <div id="scoreValue" class="score-display">0</div>
+        <div id="interpretation" class="interpretation"></div>
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        const form = document.getElementById('emsForm');
+        const resultDiv = document.getElementById('result');
+        const scoreValue = document.getElementById('scoreValue');
+        const interpretationText = document.getElementById('interpretation');
+        
+        // Get all radio groups
+        const groups = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+        let totalScore = 0;
+        let allAnswered = true;
+
+        for (const group of groups) {
+            const selected = form.querySelector(`input[name="${group}"]:checked`);
+            if (selected) {
+                totalScore += parseInt(selected.value);
+            } else {
+                allAnswered = false;
+            }
+        }
+
+        if (!allAnswered) {
+            alert("Please answer all questions before calculating.");
+            return;
+        }
+
+        // Display Score
+        resultDiv.classList.remove('hidden');
+        scoreValue.textContent = totalScore;
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+        // Standard Interpretation logic (Smith, 1994)
+        let interp = "";
+        if (totalScore >= 14) {
+            interp = "Score 14-20: Generally independent in basic Activities of Daily Living. Safe to mobilize alone.";
+        } else if (totalScore >= 10) {
+            interp = "Score 10-13: Borderline in terms of safe mobility and independence. Often requires some supervision or help.";
+        } else {
+            interp = "Score < 10: Dependent in mobility techniques. High risk of falls. Requires help for basic daily activities.";
+        }
+        
+        interpretationText.textContent = interp;
+    }
+</script>
+
+</body>
+</html>
